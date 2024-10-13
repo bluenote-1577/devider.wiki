@@ -45,7 +45,7 @@ This is a valid multiple sequence alignment in fasta format.
 > [!TIP]
 > Use `--allele-output` to output the actual base-level alleles instead of `0` or `1`. This output can be fed into MSA visualizers. 
 > 
-> You can also use this to build a phylogenetic tree, but you may have to change the ids -- `:` and `,` are not valid for many tree building software. 
+> You can also use this to build a phylogenetic tree, but you may have to change the ids because `:` and `,` are not valid for many tree building software. 
 
 ## majority_vote_haplotypes.fasta - base-level consensus sequence for haplotypes
 
