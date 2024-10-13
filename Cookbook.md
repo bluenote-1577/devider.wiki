@@ -3,7 +3,7 @@
 ### Standard run (BAM + VCF)
 
 ```sh
-devider -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10 --preset nanopore-r10
+devider -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10 --preset nanopore-r9
 haplotag_bam sorted_indexed.bam -i output/ids.txt
 ```
 
@@ -15,8 +15,8 @@ haplotag_bam sorted_indexed.bam -i output/ids.txt
 `haplotag_bam` is available in the conda install (or in `scripts/`). This generates a haplotagged bam file with `HP:i` tags for each read, allowing easy visualization in IGV. 
 
 About `--preset`: we offer four presets parameter choices. `old-long-reads, nanopore-r9, nanopore-r10, hi-fi`. We suggest 
-* `old-long-reads` for ~90% identity long reads, 
-* `nanopore-r9` for ~95%, 
+* `old-long-reads` for ~90% identity long reads
+* `nanopore-r9` for ~95% (default)
 * `nanopore-r10` for ~98% 
 * `hi-fi` for true high fidelity reads (> 99.9% accuracy).
 
