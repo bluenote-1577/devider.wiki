@@ -19,17 +19,6 @@ About `--preset`: we offer four presets parameter choices. `old-long-reads, nano
 * `nanopore-r10` for ~98% 
 * `hi-fi` for true high fidelity reads (> 99.9% accuracy).
 
-### Haplotagged BAM for IGV visualizations
-
-```sh
-haplotag_bam sorted_indexed.bam -i output/ids.txt
-
-ls sorted_indexed.bam.tagged.bam
-#visualize the tagged bam file in IGV.
-```
-
-`haplotag_bam` is available in the conda install (or in `scripts/`). This generates a haplotagged bam file with `HP:i` tags for each read, allowing easy visualization in IGV. 
-
 ### Pipeline run
 
 ```sh
@@ -43,6 +32,21 @@ This is just a light wrapper around minimap2, LoFreq, and devider. This comes wi
 * `-o`: output folder
 * `-t`: number of threads for each pipeline step (minimap2, lofreq, then devider)
 * `--devider-options`: you can set options for `devider` by writing the long-form option and using `long-form=value` for options with values. 
+
+
+### Haplotagged BAM for IGV visualizations
+
+```sh
+haplotag_bam sorted_indexed.bam -i output/ids.txt
+
+#visualize the tagged bam file in IGV.
+ls sorted_indexed.bam.tagged.bam
+```
+
+* `sorted_indexed.bam` - your original bam file input to devider. If you used the pipeline, see `output/pipeline/mapping.bam`. 
+* `-i` - the `output/ids.txt` file output by devider, assigning reads to each haplotype. 
+
+`haplotag_bam` is available in the conda install (or in `scripts/`). This generates a haplotagged bam file with `HP:i` tags for each read, allowing easy visualization in IGV. 
 
 ### Haplotyping only specific regions
 
