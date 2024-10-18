@@ -7,12 +7,15 @@ devider -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10 --p
 ```
 
 * `-b`: sorted and indexed BAM file
-* `-v`: VCF file with header (you may need to run `bgzip snps.vcf; tabix snps.vcf.gz` if your vcf does not have a header)
+* `-v`: VCF file with header 
 * `-r`: reference file (same reference as your BAM file)
 * `-t`: number of threads
 
+> [!TIP]
+> You may need to run `bgzip snps.vcf; tabix snps.vcf.gz` if your vcf does not have a header. 
 
-About `--preset`: we offer four presets parameter choices. `old-long-reads, nanopore-r9, nanopore-r10, hi-fi`. We suggest 
+
+About `--preset`: we offer four presets parameter choices. `old-long-reads, nanopore-r9, nanopore-r10, hi-fi`. See the [advanced usage manual](https://github.com/bluenote-1577/devider/wiki/Advanced-usage-manual) for more information. In short, use:
 * `old-long-reads` for ~90% identity long reads
 * `nanopore-r9` for ~95% (default)
 * `nanopore-r10` for ~98% 
@@ -43,15 +46,14 @@ This is just a light wrapper around minimap2, LoFreq, and devider. This comes wi
 * `-t`: number of threads for each pipeline step (minimap2, lofreq, then devider)
 * `--devider-options`: you can set options for `devider` by writing the long-form option and using `long-form=value` for options with values. 
 
-# Specific use cases
-
-All use cases below will be shown with the `devider` binary instead of the `run_devider_pipeline` script, but they can be used by setting the `--devider-options` in `run_devider_pipeline` as well. 
-
 ### Haplotyping only specific regions
 
 ```sh
 devider ... --bed-file regions.bed
 devider ... --sequence-to-phase NC_001802.1:1-1000,NC_001592.1:5000-6000
+
+# pipeline version
+run_devider_pipeline --devider-options="bed-file=regions.bed"
 ```
 
 * `--bed-file`: A >= 3 column bed file (only the first 3 matter) with contig id, start position, and end position. Each region will be haplotyped. You can specify multiple regions per contig. 
@@ -62,6 +64,9 @@ devider ... --sequence-to-phase NC_001802.1:1-1000,NC_001592.1:5000-6000
 ```sh
 devider ... -o output --allele-output --output-reads
 head output/reads.fq
+
+# obtain all reads for Haplotype:1
+grep -A3 Haplotype:1 devider_pipeline_output/reads.fq | grep -v '^--' > haplotype_1_reads.fq
 ```
 
 * `--allele-output`: output base-level alleles instead of `0`,`1` alleles for `snp_haplotypes.fasta`. See [the page on devider's outputs](https://github.com/bluenote-1577/devider/wiki/Output-format#majority_vote_haplotypesfasta---base-level-consensus-sequence-for-haplotypes) for more info.
