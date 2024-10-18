@@ -1,5 +1,3 @@
-# Basic procedures for running devider 
-
 ### Standard run (BAM + VCF)
 
 ```sh
