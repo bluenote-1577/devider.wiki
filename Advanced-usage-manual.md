@@ -11,7 +11,7 @@ The four presets affect the following parameters (discussed further below):
 
 * `k`: for more accurate technologies, higher `-k` (k-mer length) is allowed. 
 * `resolution`: the more accurate the technology, the lower the `--resolution` parameter is. 
-* SNP-downsampling (no option; not as important): we downsample SNPs if too many are present. This depends on the accuracy of the preset. 
+* SNP-downsampling (no option): we downsample SNPs if too many are present. This depends on the accuracy of the preset. 
 
 # Important algorithmic parameters 
 
