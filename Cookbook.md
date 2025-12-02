@@ -6,7 +6,7 @@ devider -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10 --p
 
 * `-b`: sorted and indexed BAM file
 * `-v`: VCF file with header 
-* `-r`: reference file (same reference as your BAM file)
+* `-r`: reference file (same reference as your BAM file) - ACGT characters only
 * `-t`: number of threads
 
 > [!TIP]
@@ -28,7 +28,7 @@ run_devider_pipeline -i reads.fq.gz -r reference.fa -o pipeline_output -t 10 --d
 This is just a light wrapper around minimap2, LoFreq, and devider. This comes with the conda install or is available through the `scripts/` folder. 
 
 * `-i`: your reads
-* `-r`: reference file to map and call variants
+* `-r`: reference file to map and call variants - ACGT characters only
 * `-o`: output folder
 * `-t`: number of threads for each pipeline step (minimap2, lofreq, then devider)
 * `--devider-options`: you can set options for `devider` by writing the long-form option and using `long-form=value` for options with values. 
