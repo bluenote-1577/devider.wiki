@@ -5,7 +5,7 @@ There are four preset parameters offered in devider v0.0.1.
 * `old-long-reads` - ~ 90% accuracy rates (old technologies)
 * `nanopore-r9` (default) - ~95% accuracy rates
 * `nanopore-r10` - ~ 98% accuracy rates
-* `hi-fi` - high-fideltiy with > 99.9% accurate rates
+* `hi-fi` - high-fidelity with > 99.9% accurate rates
 
 The four presets affect the following parameters (discussed further below):
 
